@@ -1,0 +1,165 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  activityLogs ActivityLog[]
+}
+
+model Profile {
+  id           String        @id @default(cuid())
+  name         String
+  role         String
+  institution  String?
+  introduction String?
+  photoUrl     String?
+  status       ContentStatus @default(DRAFT)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  description String
+  problem     String?
+  solution    String?
+  category    String?
+  technologies String[]
+  repositoryUrl String?
+  demoUrl       String?
+  featured      Boolean       @default(false)
+  status        ContentStatus @default(DRAFT)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  media         MediaAsset[]
+}
+
+model Skill {
+  id          String        @id @default(cuid())
+  name        String
+  category    String
+  description String?
+  evidenceUrl String?
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Achievement {
+  id          String        @id @default(cuid())
+  title       String
+  date        String?
+  description String?
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  media       MediaAsset[]
+}
+
+model Education {
+  id          String        @id @default(cuid())
+  degree      String
+  institution String
+  startDate   String?
+  endDate     String?
+  description String?
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Experience {
+  id          String        @id @default(cuid())
+  organization String
+  role        String
+  description String?
+  startDate   String?
+  endDate     String?
+  isCurrent   Boolean       @default(false)
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Certification {
+  id          String        @id @default(cuid())
+  title       String
+  organization String
+  issueDate   String?
+  credentialUrl String?
+  description String?
+  imageUrl    String?
+  documentUrl String?
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Resume {
+  id          String   @id @default(cuid())
+  filename    String
+  storageUrl  String
+  mimeType    String
+  size        Int
+  data        Bytes?
+  isPublic    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ContactLink {
+  id        String        @id @default(cuid())
+  label     String
+  url       String
+  status    ContentStatus @default(DRAFT)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model MediaAsset {
+  id            String        @id @default(cuid())
+  filename      String
+  originalName  String
+  mimeType      String
+  size          Int
+  storageUrl    String
+  data          Bytes?
+  altText       String?
+  status        ContentStatus @default(DRAFT)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  projectId     String?
+  achievementId String?
+  project       Project?      @relation(fields: [projectId], references: [id])
+  achievement   Achievement?  @relation(fields: [achievementId], references: [id])
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  action    String
+  entityType String
+  entityId  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id])
+}

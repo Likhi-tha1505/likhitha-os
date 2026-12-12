@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: likhitha_os
+      POSTGRES_USER: likhitha
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD before starting Compose}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U likhitha -d likhitha_os"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      FRONTEND_URL: http://localhost
+      DATABASE_URL: postgresql://likhitha:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD before starting Compose}@postgres:5432/likhitha_os
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET before starting Compose}
+      GOOGLE_CLIENT_ID: ""
+      ADMIN_EMAILS: "sailikhithadonkina.1505@gmail.com,donkinasailikhitha.1505@gmail.com"
+      OPENAI_API_KEY: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - "3000"
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  postgres_data:

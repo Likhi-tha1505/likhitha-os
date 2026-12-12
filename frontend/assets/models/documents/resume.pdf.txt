@@ -1,0 +1,52 @@
+=====================================================
+SAI LIKHITHA DONKINA - RESUME DOSSIER
+AI & Data Science Student | B.Tech CGPA: 9.35/10
+=====================================================
+
+CONTACT:
+Email: sailikhithadonkina.1505@gmail.com
+Phone: +91 6304249682
+Location: Guntur, Andhra Pradesh, India
+GitHub: github.com/Likhi-tha1505
+LinkedIn: linkedin.com/in/sai-likhitha-donkina-7a4203329
+
+OBJECTIVE & PROFILE:
+AI and Data Science student with strong foundations in Java, Python and web development. Experienced in building AI-powered applications and participating in hackathons. Passionate about solving real-world problems through technology and continuously learning new tools.
+
+EDUCATION:
+1. B.Tech in Artificial Intelligence and Data Science
+   Vishnu Institute of Technology (July 2024 - Present)
+   GPA: 9.35 / 10
+
+2. Board of Intermediate Education - MPC
+   Sri Chaitanya Junior College (July 2022 - March 2024)
+   Percentage: 93%
+
+3. Board of Secondary Education
+   Sri Chaitanya Techno School (July 2021 - May 2022)
+   Percentage: 93.5%
+
+INTERNSHIPS / EXPERIENCE:
+1. AWS Generative AI Virtual Intern
+   AICTE - EduSkills (April 2026 - June 2026)
+   - 8-week internship focused on ML, NLP, and Generative AI.
+   - Hands-on with Amazon SageMaker, sentiment analysis, and GenAI.
+
+2. Google AI-ML Virtual Intern
+   AICTE - EduSkills (January 2026 - March 2026)
+   - 10-week internship covering TensorFlow, Object Detection, Image Classification, and Computer Vision.
+
+FEATURED PROJECT:
+EUNOIA - AI-Based Emotional Therapy Platform
+- Integrated OpenAI API for compassionate sentiment analysis & real-time guidance.
+- Dynamic mood-based acoustic playlists & community interaction.
+- Responsive HTML, CSS, JavaScript architecture.
+
+SKILLS:
+- Programming: Python, Java, SQL
+- Web Development: HTML, CSS, JavaScript
+- AI/ML: Data Analysis, ML Fundamentals, Statistical Analysis, NLP
+- Tools: OpenAI API, Git, GitHub, VS Code, TensorFlow, AWS SageMaker
+- Core: Data Structures & Algorithms, DBMS, OOP
+- Languages: English, Telugu, German (A1)
+=====================================================
